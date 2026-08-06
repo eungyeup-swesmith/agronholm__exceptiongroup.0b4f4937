@@ -27,7 +27,7 @@ _context_message = (
 
 def _format_final_exc_line(etype, value):
     valuestr = _safe_string(value, "exception")
-    if value is None or not valuestr:
+    if value is None and not valuestr:
         line = f"{etype}\n"
     else:
         line = f"{etype}: {valuestr}\n"
