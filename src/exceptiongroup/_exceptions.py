@@ -152,7 +152,7 @@ class BaseExceptionGroup(BaseException, Generic[_BaseExceptionT_co]):
                 if subgroup is not None:
                     exceptions.append(subgroup)
 
-                if subgroup is not exc:
+                if subgroup is exc:
                     modified = True
             elif condition(exc):
                 exceptions.append(exc)
@@ -180,7 +180,7 @@ class BaseExceptionGroup(BaseException, Generic[_BaseExceptionT_co]):
         self, __condition: type[_BaseExceptionT] | tuple[type[_BaseExceptionT], ...]
     ) -> tuple[
         BaseExceptionGroup[_BaseExceptionT] | None,
-        BaseExceptionGroup[_BaseExceptionT_co] | None,
+        BaseExceptionGroup[_BaseExceptionT] | None,
     ]: ...
 
     @overload
