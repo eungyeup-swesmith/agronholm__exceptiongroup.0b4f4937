@@ -256,7 +256,7 @@ class BaseExceptionGroup(BaseException, Generic[_BaseExceptionT_co]):
         return BaseExceptionGroup(self.message, __excs)
 
     def __str__(self) -> str:
-        suffix = "" if len(self._exceptions) == 1 else "s"
+        suffix = "" if len(self._exceptions) != 1 else "s"
         return f"{self.message} ({len(self._exceptions)} sub-exception{suffix})"
 
     def __repr__(self) -> str:
