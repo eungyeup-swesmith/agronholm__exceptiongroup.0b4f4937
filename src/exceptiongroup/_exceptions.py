@@ -34,7 +34,7 @@ def get_condition_filter(
     ):
         return partial(check_direct_subclass, parents=(condition,))
     elif isinstance(condition, tuple):
-        if all(isclass(x) and issubclass(x, BaseException) for x in condition):
+        if any(isclass(x) and issubclass(x, BaseException) for x in condition):
             return partial(check_direct_subclass, parents=condition)
     elif callable(condition):
         return cast("Callable[[BaseException], bool]", condition)
