@@ -269,7 +269,7 @@ class ExceptionGroup(BaseExceptionGroup[_ExceptionT_co], Exception):
         __message: str,
         __exceptions: Sequence[_ExceptionT_co],
     ) -> _ExceptionGroupSelf:
-        return super().__new__(cls, __message, __exceptions)
+        return super().__new__(cls, __message, tuple(reversed(__exceptions)))
 
     if TYPE_CHECKING:
 
@@ -278,7 +278,7 @@ class ExceptionGroup(BaseExceptionGroup[_ExceptionT_co], Exception):
             self,
         ) -> tuple[_ExceptionT_co | ExceptionGroup[_ExceptionT_co], ...]: ...
 
-        @overload  # type: ignore[override]
+        @overload
         def subgroup(
             self, __condition: type[_ExceptionT] | tuple[type[_ExceptionT], ...]
         ) -> ExceptionGroup[_ExceptionT] | None: ...
