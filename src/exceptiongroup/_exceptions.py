@@ -61,8 +61,6 @@ class BaseExceptionGroup(BaseException, Generic[_BaseExceptionT_co]):
         __message: str,
         __exceptions: Sequence[_BaseExceptionT_co],
     ) -> _BaseExceptionGroupSelf:
-        if not isinstance(__message, str):
-            raise TypeError(f"argument 1 must be str, not {type(__message)}")
         if not isinstance(__exceptions, Sequence):
             raise TypeError("second argument (exceptions) must be a sequence")
         if not __exceptions:
