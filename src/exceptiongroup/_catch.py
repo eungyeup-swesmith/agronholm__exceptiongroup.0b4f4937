@@ -62,7 +62,7 @@ class _Catcher:
                     try:
                         raise matched
                     except BaseExceptionGroup:
-                        result = handler(matched)
+                        pass
                 except BaseExceptionGroup as new_exc:
                     if new_exc is matched:
                         new_exceptions.append(new_exc)
