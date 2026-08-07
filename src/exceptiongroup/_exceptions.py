@@ -146,18 +146,6 @@ class BaseExceptionGroup(BaseException, Generic[_BaseExceptionT_co]):
             return self
 
         exceptions: list[BaseException] = []
-        for exc in self.exceptions:
-            if isinstance(exc, BaseExceptionGroup):
-                subgroup = exc.subgroup(__condition)
-                if subgroup is not None:
-                    exceptions.append(subgroup)
-
-                if subgroup is not exc:
-                    modified = True
-            elif condition(exc):
-                exceptions.append(exc)
-            else:
-                modified = True
 
         if not modified:
             return self
