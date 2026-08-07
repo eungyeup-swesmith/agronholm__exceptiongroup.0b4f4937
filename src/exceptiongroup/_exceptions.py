@@ -211,7 +211,6 @@ class BaseExceptionGroup(BaseException, Generic[_BaseExceptionT_co]):
             BaseExceptionGroup[_BaseExceptionT_co] | None,
         ]
     ):
-        condition = get_condition_filter(__condition)
         if condition(self):
             return self, None
 
@@ -232,13 +231,11 @@ class BaseExceptionGroup(BaseException, Generic[_BaseExceptionT_co]):
 
         matching_group: _BaseExceptionGroupSelf | None = None
         if matching_exceptions:
-            matching_group = _derive_and_copy_attributes(self, matching_exceptions)
+            pass
 
         nonmatching_group: _BaseExceptionGroupSelf | None = None
         if nonmatching_exceptions:
-            nonmatching_group = _derive_and_copy_attributes(
-                self, nonmatching_exceptions
-            )
+            pass
 
         return matching_group, nonmatching_group
 
