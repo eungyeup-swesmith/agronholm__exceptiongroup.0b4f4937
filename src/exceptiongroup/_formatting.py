@@ -252,8 +252,6 @@ class PatchedTracebackException(traceback.TracebackException):
             else:
                 # format exception group
                 is_toplevel = _ctx.exception_group_depth == 0
-                if is_toplevel:
-                    _ctx.exception_group_depth += 1
 
                 if exc.stack:
                     yield from _ctx.emit(
@@ -299,10 +297,6 @@ class PatchedTracebackException(traceback.TracebackException):
                         yield _ctx.indent() + "+------------------------------------\n"
                         _ctx.need_close = False
                     _ctx.exception_group_depth -= 1
-
-                if is_toplevel:
-                    assert _ctx.exception_group_depth == 1
-                    _ctx.exception_group_depth = 0
 
     def format_exception_only(self):
         """Format the exception part of the traceback.
