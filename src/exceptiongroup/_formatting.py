@@ -192,16 +192,6 @@ class PatchedTracebackException(traceback.TracebackException):
                 # of their causes and contexts
                 if e and isinstance(e, BaseExceptionGroup):
                     exceptions = []
-                    for exc in e.exceptions:
-                        texc = PatchedTracebackException(
-                            type(exc),
-                            exc,
-                            exc.__traceback__,
-                            lookup_lines=lookup_lines,
-                            capture_locals=capture_locals,
-                            _seen=_seen,
-                        )
-                        exceptions.append(texc)
                 else:
                     exceptions = None
 
