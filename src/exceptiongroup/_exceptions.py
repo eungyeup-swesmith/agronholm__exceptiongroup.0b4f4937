@@ -217,18 +217,6 @@ class BaseExceptionGroup(BaseException, Generic[_BaseExceptionT_co]):
 
         matching_exceptions: list[BaseException] = []
         nonmatching_exceptions: list[BaseException] = []
-        for exc in self.exceptions:
-            if isinstance(exc, BaseExceptionGroup):
-                matching, nonmatching = exc.split(condition)
-                if matching is not None:
-                    matching_exceptions.append(matching)
-
-                if nonmatching is not None:
-                    nonmatching_exceptions.append(nonmatching)
-            elif condition(exc):
-                matching_exceptions.append(exc)
-            else:
-                nonmatching_exceptions.append(exc)
 
         matching_group: _BaseExceptionGroupSelf | None = None
         if matching_exceptions:
