@@ -55,30 +55,6 @@ class _Catcher:
             excgroup = BaseExceptionGroup("", [exc])
 
         new_exceptions: list[BaseException] = []
-        for exc_types, handler in self._handler_map.items():
-            matched, excgroup = excgroup.split(exc_types)
-            if matched:
-                try:
-                    try:
-                        raise matched
-                    except BaseExceptionGroup:
-                        result = handler(matched)
-                except BaseExceptionGroup as new_exc:
-                    if new_exc is matched:
-                        new_exceptions.append(new_exc)
-                    else:
-                        new_exceptions.extend(new_exc.exceptions)
-                except BaseException as new_exc:
-                    new_exceptions.append(new_exc)
-                else:
-                    if inspect.iscoroutine(result):
-                        raise TypeError(
-                            f"Error trying to handle {matched!r} with {handler!r}. "
-                            "Exception handler must be a sync function."
-                        ) from exc
-
-            if not excgroup:
-                break
 
         if new_exceptions:
             if len(new_exceptions) == 1:
