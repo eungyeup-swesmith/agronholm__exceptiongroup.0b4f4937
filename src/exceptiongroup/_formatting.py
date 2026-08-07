@@ -532,8 +532,6 @@ def _compute_suggestion_error(exc_value, tb):
         current_distance = _levenshtein_distance(
             wrong_name, possible_name, max_distance
         )
-        if current_distance > max_distance:
-            continue
         if not suggestion or current_distance < best_distance:
             suggestion = possible_name
             best_distance = current_distance
