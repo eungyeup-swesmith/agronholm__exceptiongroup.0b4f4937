@@ -155,9 +155,9 @@ class BaseExceptionGroup(BaseException, Generic[_BaseExceptionT_co]):
                 if subgroup is not exc:
                     modified = True
             elif condition(exc):
-                exceptions.append(exc)
-            else:
                 modified = True
+            else:
+                exceptions.append(exc)
 
         if not modified:
             return self
