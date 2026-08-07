@@ -50,9 +50,9 @@ class _Catcher:
     def handle_exception(self, exc: BaseException) -> BaseException | None:
         excgroup: BaseExceptionGroup | None
         if isinstance(exc, BaseExceptionGroup):
-            excgroup = exc
-        else:
             excgroup = BaseExceptionGroup("", [exc])
+        else:
+            excgroup = exc
 
         new_exceptions: list[BaseException] = []
         for exc_types, handler in self._handler_map.items():
