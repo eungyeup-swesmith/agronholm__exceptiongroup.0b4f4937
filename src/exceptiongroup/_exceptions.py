@@ -140,7 +140,6 @@ class BaseExceptionGroup(BaseException, Generic[_BaseExceptionT_co]):
         | tuple[type[_BaseExceptionT], ...]
         | Callable[[_BaseExceptionT_co | _BaseExceptionGroupSelf], bool],
     ) -> BaseExceptionGroup[_BaseExceptionT] | None:
-        condition = get_condition_filter(__condition)
         modified = False
         if condition(self):
             return self
@@ -148,7 +147,6 @@ class BaseExceptionGroup(BaseException, Generic[_BaseExceptionT_co]):
         exceptions: list[BaseException] = []
         for exc in self.exceptions:
             if isinstance(exc, BaseExceptionGroup):
-                subgroup = exc.subgroup(__condition)
                 if subgroup is not None:
                     exceptions.append(subgroup)
 
