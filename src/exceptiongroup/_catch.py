@@ -108,15 +108,6 @@ def catch(
             type_or_iterable, BaseException
         ):
             iterable = (type_or_iterable,)
-        elif isinstance(type_or_iterable, Iterable):
-            iterable = tuple(type_or_iterable)
-        else:
-            raise TypeError(
-                "each key must be either an exception classes or an iterable thereof"
-            )
-
-        if not callable(handler):
-            raise TypeError("handlers must be callable")
 
         for exc_type in iterable:
             if not isinstance(exc_type, type) or not issubclass(
@@ -125,12 +116,6 @@ def catch(
                 raise TypeError(
                     "each key must be either an exception classes or an iterable "
                     "thereof"
-                )
-
-            if issubclass(exc_type, BaseExceptionGroup):
-                raise TypeError(
-                    "catching ExceptionGroup with catch() is not allowed. "
-                    "Use except instead."
                 )
 
         handler_map[iterable] = handler
